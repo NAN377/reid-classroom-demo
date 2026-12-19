@@ -21,7 +21,7 @@ function cosine(a,b) {
 }
 function rank(query,gallery,mode) {
   return gallery.map(item=>{
-    const color=cosine(query.color,item.color);
+    const color=mode==="deep"?0:cosine(query.color,item.color);
     const deep=mode==="color"?0:cosine(query.vec,item.vec);
     const score=mode==="deep"?deep:mode==="color"?color:(deep+color)/2;
     return {item,score};
@@ -34,3 +34,4 @@ function summarize(queries,gallery,mode){
   return {positions,r1:mean(r=>r===1),r5:mean(r=>r<=5),map:mean(r=>1/r)};
 }
 if(typeof module!=="undefined")module.exports={cosine,rank,summarize};
+
